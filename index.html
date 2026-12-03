@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Descubra seu nível — Movimento Leve 50+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFDF3;
+  --ink:#030712;
+  --muted:#6b7280;
+  --accent:#8A9785;
+  --accent-dk:#6f7d6a;
+  --accent-soft:#eef1ea;
+  --detail:#947EA4;
+  --detail-soft:#f1ebf4;
+  --card:#ffffff;
+  --line:#ece7da;
+  --danger:#ef4444;
+  --radius:16px;
+  --radius-sm:12px;
+  --maxw:34rem;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.app{max-width:var(--maxw); margin:0 auto; padding:0 16px 48px}
+
+/* HEADER PROGRESS */
+.progress-top{
+  position:sticky; top:0; z-index:10; background:var(--bg);
+  padding:18px 0 14px; border-bottom:1px solid var(--line);
+}
+.progress-track{height:6px; background:var(--line); border-radius:999px; overflow:hidden}
+.progress-fill{
+  height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-dk));
+  border-radius:999px; width:0%; transition:width .45s cubic-bezier(.4,0,.2,1);
+}
+.progress-meta{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:10px; font-size:.82rem; color:var(--muted);
+}
+.progress-meta strong{color:var(--ink); font-weight:600}
+.step-count{font-family:'Montserrat',sans-serif; font-weight:700}
+
+/* SLIDES */
+.slides{position:relative; margin-top:28px}
+.slide{
+  display:none; animation:fadeSlide .4s cubic-bezier(.4,0,.2,1);
+}
+.slide.active{display:block}
+@keyframes fadeSlide{
+  from{opacity:0; transform:translateY(12px)}
+  to{opacity:1; transform:translateY(0)}
+}
+.kicker{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:.78rem; font-weight:600; letter-spacing:.02em;
+  color:var(--accent-dk); background:var(--accent-soft);
+  padding:5px 12px; border-radius:999px; margin-bottom:14px;
+}
+.title{
+  font-family:'Montserrat',sans-serif; font-weight:800;
+  font-size:clamp(1.45rem,4.4vw,1.95rem); line-height:1.22;
+  margin:0 0 10px; letter-spacing:-0.01em;
+}
+.subtitle{color:var(--muted); font-size:.97rem; margin:0 0 22px}
+.subtitle strong{color:var(--ink)}
+
+/* OPTIONS */
+.options{display:grid; gap:10px; margin:0 0 22px}
+.option{
+  display:flex; align-items:center; gap:14px; width:100%;
+  padding:15px 16px; background:var(--card);
+  border:1.5px solid var(--line); border-radius:var(--radius);
+  font:inherit; font-size:.98rem; color:var(--ink);
+  cursor:pointer; text-align:left; transition:border-color .18s, background .18s, transform .12s;
+}
+.option:hover{border-color:var(--accent); transform:translateY(-1px)}
+.option:active{transform:translateY(0)}
+.option.selected{
+  border-color:var(--accent); background:var(--accent-soft);
+  box-shadow:0 0 0 3px rgba(138,151,133,.15);
+}
+.option .radio{
+  flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+  border:2px solid var(--line); background:#fff;
+  display:flex; align-items:center; justify-content:center;
+  transition:border-color .18s, background .18s;
+}
+.option.selected .radio{border-color:var(--accent); background:var(--accent)}
+.option.selected .radio:after{
+  content:""; width:8px; height:8px; border-radius:50%; background:#fff;
+}
+.option .label{flex:1}
+.option .emoji{font-size:1.15rem; margin-right:2px}
+
+/* MULTI-SELECT BADGE */
+.multi-badge{
+  display:inline-block; font-size:.72rem; font-weight:600;
+  color:var(--detail); background:var(--detail-soft);
+  padding:3px 9px; border-radius:999px; margin-left:8px; vertical-align:middle;
+}
+
+/* TEXT INPUT */
+.input-wrap{margin:0 0 22px}
+.input-wrap label{
+  display:block; font-size:.85rem; color:var(--muted); margin:0 0 6px 2px;
+}
+.input-wrap input, .input-wrap select{
+  width:100%; padding:14px 16px; font:inherit; font-size:1rem; color:var(--ink);
+  background:#fff; border:1.5px solid var(--line); border-radius:var(--radius-sm);
+  outline:none; transition:border-color .18s, box-shadow .18s;
+}
+.input-wrap input:focus, .input-wrap select:focus{
+  border-color:var(--accent); box-shadow:0 0 0 3px rgba(138,151,133,.15);
+}
+.input-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media(max-width:420px){.input-row{grid-template-columns:1fr}}
+
+/* CTA */
+.btn{
+  display:block; width:100%; padding:16px 20px;
+  background:var(--accent); color:#fff; border:0; border-radius:var(--radius);
+  font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.02rem;
+  cursor:pointer; text-align:center; text-decoration:none;
+  box-shadow:0 6px 18px rgba(138,151,133,.25);
+  transition:transform .12s, box-shadow .12s, background .18s;
+}
+.btn:hover{background:var(--accent-dk); transform:translateY(-1px); box-shadow:0 10px 24px rgba(138,151,133,.32)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.btn-ghost{
+  background:transparent; color:var(--muted); box-shadow:none;
+  font-weight:600; font-size:.9rem; padding:12px; margin-top:8px;
+}
+.btn-ghost:hover{background:transparent; color:var(--ink); box-shadow:none}
+.back-link{
+  display:inline-flex; align-items:center; gap:6px;
+  background:none; border:0; color:var(--muted);
+  font:inherit; font-size:.88rem; cursor:pointer;
+  padding:6px 0; margin-bottom:14px;
+}
+.back-link:hover{color:var(--ink)}
+
+/* HERO (slide 0) */
+.hero-logo{
+  width:88px; height:88px; border-radius:50%; margin:0 auto 18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dk));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.4rem;
+  box-shadow:0 10px 24px rgba(138,151,133,.25);
+}
+.hero{ text-align:center; padding-top:12px }
+.hero .title{margin-bottom:12px}
+.hero .subtitle{margin:0 auto 26px; max-width:28rem}
+.hero-bullets{
+  list-style:none; padding:0; margin:0 0 26px;
+  display:grid; gap:10px; text-align:left;
+}
+.hero-bullets li{
+  display:flex; align-items:flex-start; gap:10px;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius-sm); padding:12px 14px;
+  font-size:.93rem; color:var(--muted);
+}
+.hero-bullets li b{color:var(--ink); font-weight:600}
+.hero-bullets .tick{
+  flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+  background:var(--accent-soft); color:var(--accent-dk);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.8rem; font-weight:700; margin-top:1px;
+}
+.trust{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:.8rem; color:var(--muted); margin-top:14px;
+}
+.stars{color:#f59e0b; letter-spacing:1px}
+
+/* LOADING */
+.loader{ text-align:center; padding:40px 0 }
+.loader .ring{
+  width:56px; height:56px; margin:0 auto 18px;
+  border:5px solid var(--accent-soft); border-top-color:var(--accent);
+  border-radius:50%; animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader p{color:var(--muted); font-size:.95rem; margin:6px 0}
+.loader .step-txt{font-family:'Montserrat',sans-serif; font-weight:600; color:var(--ink)}
+
+/* RESULT */
+.result-score{
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  margin:0 0 22px;
+}
+.result-score .big{
+  font-family:'Montserrat',sans-serif; font-weight:900;
+  font-size:3.4rem; line-height:1; color:var(--accent);
+}
+.result-score .txt{ text-align:left }
+.result-score .txt b{display:block; font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.05rem}
+.result-score .txt span{font-size:.88rem; color:var(--muted)}
+.personalized{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:18px; margin:0 0 18px;
+}
+.personalized h3{
+  font-family:'Montserrat',sans-serif; font-size:1rem; margin:0 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+.personalized h3 .dot{
+  width:8px; height:8px; border-radius:50%; background:var(--detail);
+}
+.personalized ul{margin:0; padding-left:18px; color:var(--muted); font-size:.93rem}
+.personalized ul li{margin:6px 0}
+.plan{
+  background:var(--accent-soft); border:1px dashed var(--accent);
+  border-radius:var(--radius); padding:18px; margin:0 0 22px;
+}
+.plan h3{
+  font-family:'Montserrat',sans-serif; font-size:1rem; margin:0 0 8px;
+  color:var(--accent-dk);
+}
+.plan p{margin:0; font-size:.93rem; color:var(--muted)}
+
+/* OFFER */
+.offer{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:22px 20px; margin:0 0 18px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+}
+.timer-bar{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  background:#fef2f2; border:1px solid #fecaca; border-radius:var(--radius-sm);
+  padding:10px; font-size:.9rem; margin:0 0 16px;
+  font-family:'Montserrat',sans-serif; font-weight:600;
+}
+.timer-bar .dot{
+  width:8px; height:8px; border-radius:50%; background:var(--danger);
+  animation:fadeInOut 1.4s infinite;
+}
+.timer-bar strong{color:#b91c1c; font-variant-numeric:tabular-nums}
+@keyframes fadeInOut{0%,100%{opacity:.2}50%{opacity:1}}
+.price-row{
+  display:flex; align-items:baseline; justify-content:center; gap:10px;
+  margin:0 0 6px;
+}
+.price-old{color:var(--muted); text-decoration:line-through; font-size:1rem}
+.price-new{
+  font-family:'Montserrat',sans-serif; font-weight:900;
+  font-size:2.2rem; color:var(--ink);
+}
+.price-note{
+  text-align:center; font-size:.83rem; color:var(--muted); margin:0 0 18px;
+}
+.guarantee-mini{
+  display:flex; align-items:center; gap:10px;
+  background:var(--accent-soft); border-radius:var(--radius-sm);
+  padding:12px 14px; font-size:.85rem; color:var(--muted);
+  margin:14px 0 0;
+}
+.guarantee-mini .shield{
+  flex:0 0 32px; width:32px; height:32px; border-radius:8px;
+  background:#fff; display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem;
+}
+.secure-note{
+  text-align:center; font-size:.75rem; color:var(--muted); margin-top:10px;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+
+/* FOOTER */
+.foot{
+  text-align:center; color:var(--muted); font-size:.75rem;
+  margin-top:32px; line-height:1.6;
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <div class="progress-top">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-meta">
+      <span id="progressLabel">Quiz de avaliação</span>
+      <span class="step-count" id="stepCount">0%</span>
+    </div>
+  </div>
+
+  <div class="slides" id="slides">
+
+    <!-- 0 · HERO -->
+    <section class="slide active" data-slide="0">
+      <div class="hero">
+        <div class="hero-logo">ML</div>
+        <div class="kicker">✨ Avaliação gratuita · 60 segundos</div>
+        <h1 class="title">Descubra em 60 segundos o plano de Pilates ideal para o seu corpo</h1>
+        <p class="subtitle">Responda <strong>8 perguntas rápidas</strong> e receba um diagnóstico personalizado do seu nível de mobilidade, equilíbrio e força — feito para mulheres 50+.</p>
+        <ul class="hero-bullets">
+          <li><span class="tick">✓</span><span><b>Diagnóstico na hora</b> — resultado na tela, sem esperar</span></li>
+          <li><span class="tick">✓</span><span><b>Plano sob medida</b> — exercícios escolhidos pro seu nível</span></li>
+          <li><span class="tick">✓</span><span><b>100% online e gratuito</b> — sem cartão de crédito</span></li>
+        </ul>
+        <button class="btn" data-next="1">Começar minha avaliação</button>
+        <div class="trust">
+          <span class="stars">★★★★★</span>
+          <span>Mais de <b>12.000</b> mulheres já fizeram</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · IDADE -->
+    <section class="slide" data-slide="1">
+      <button class="back-link" data-back="0">← Voltar</button>
+      <div class="kicker">Pergunta 1 de 8</div>
+      <h2 class="title">Qual é a sua idade?</h2>
+      <p class="subtitle">Isso nos ajuda a calibrar a intensidade dos exercícios.</p>
+      <div class="options" data-key="idade" data-multi="0">
+        <button class="option" data-value="45-49"><span class="radio"></span><span class="label"><span class="emoji">🌿</span> 45 a 49 anos</span></button>
+        <button class="option" data-value="50-54"><span class="radio"></span><span class="label"><span class="emoji">🌱</span> 50 a 54 anos</span></button>
+        <button class="option" data-value="55-59"><span class="radio"></span><span class="label"><span class="emoji">🍃</span> 55 a 59 anos</span></button>
+        <button class="option" data-value="60-64"><span class="radio"></span><span class="label"><span class="emoji">🍂</span> 60 a 64 anos</span></button>
+        <button class="option" data-value="65-69"><span class="radio"></span><span class="label"><span class="emoji">🍁</span> 65 a 69 anos</span></button>
+        <button class="option" data-value="70+"><span class="radio"></span><span class="label"><span class="emoji">🦋</span> 70 anos ou mais</span></button>
+      </div>
+      <button class="btn" data-next="2" disabled>Continuar</button>
+    </section>
+
+    <!-- 2 · ATIVIDADE -->
+    <section class="slide" data-slide="2">
+      <button class="back-link" data-back="1">← Voltar</button>
+      <div class="kicker">Pergunta 2 de 8</div>
+      <h2 class="title">Com que frequência você se exercita hoje?</h2>
+      <p class="subtitle">Seja honesta — não existe resposta "errada" aqui.</p>
+      <div class="options" data-key="atividade" data-multi="0">
+        <button class="option" data-value="sedentaria"><span class="radio"></span><span class="label"><span class="emoji">🪑</span> Não me exercito há bastante tempo</span></button>
+        <button class="option" data-value="leve"><span class="radio"></span><span class="label"><span class="emoji">🚶</span> Caminhadas leves, às vezes</span></button>
+        <button class="option" data-value="moderada"><span class="radio"></span><span class="label"><span class="emoji">🧘</span> Faço alguma atividade 1–2x por semana</span></button>
+        <button class="option" data-value="ativa"><span class="radio"></span><span class="label"><span class="emoji">🏃</span> Me exercito 3+ vezes por semana</span></button>
+      </div>
+      <button class="btn" data-next="3" disabled>Continuar</button>
+    </section>
+
+    <!-- 3 · OBJETIVO (multi) -->
+    <section class="slide" data-slide="3">
+      <button class="back-link" data-back="2">← Voltar</button>
+      <div class="kicker">Pergunta 3 de 8 <span class="multi-badge">escolha até 3</span></div>
+      <h2 class="title">O que você mais quer melhorar?</h2>
+      <p class="subtitle">Selecione <strong>até 3 opções</strong> — isso define o foco do seu plano.</p>
+      <div class="options" data-key="objetivo" data-multi="3">
+        <button class="option" data-value="equilibrio"><span class="radio"></span><span class="label"><span class="emoji">⚖️</span> Equilíbrio e estabilidade</span></button>
+        <button class="option" data-value="flexibilidade"><span class="radio"></span><span class="label"><span class="emoji">🤸</span> Flexibilidade e mobilidade</span></button>
+        <button class="option" data-value="forca"><span class="radio"></span><span class="label"><span class="emoji">💪</span> Força muscular</span></button>
+        <button class="option" data-value="postura"><span class="radio"></span><span class="label"><span class="emoji">🧍</span> Postura e alinhamento</span></button>
+        <button class="option" data-value="dor"><span class="radio"></span><span class="label"><span class="emoji">🔥</span> Alívio de dores (coluna, joelho, quadril)</span></button>
+        <button class="option" data-value="energia"><span class="radio"></span><span class="label"><span class="emoji">⚡</span> Mais energia e disposição</span></button>
+        <button class="option" data-value="respiracao"><span class="radio"></span><span class="label"><span class="emoji">🌬️</span> Respiração e relaxamento</span></button>
+      </div>
+      <button class="btn" data-next="4" disabled>Continuar</button>
+    </section>
+
+    <!-- 4 · DOR -->
+    <section class="slide" data-slide="4">
+      <button class="back-link" data-back="3">← Voltar</button>
+      <div class="kicker">Pergunta 4 de 8</div>
+      <h2 class="title">Você sente dor ou incômodo em alguma dessas regiões?</h2>
+      <p class="subtitle">Marque todas que se aplicam — ou "nenhuma".</p>
+      <div class="options" data-key="dor" data-multi="0">
+        <button class="option" data-value="coluna"><span class="radio"></span><span class="label"><span class="emoji">🦴</span> Coluna / lombar</span></button>
+        <button class="option" data-value="joelho"><span class="radio"></span><span class="label"><span class="emoji">🦵</span> Joelhos</span></button>
+        <button class="option" data-value="quadril"><span class="radio"></span><span class="label"><span class="emoji">🩹</span> Quadril</span></button>
+        <button class="option" data-value="ombro"><span class="radio"></span><span class="label"><span class="emoji">🤷</span> Ombros / pescoço</span></button>
+        <button class="option" data-value="nenhuma"><span class="radio"></span><span class="label"><span class="emoji">✅</span> Nenhuma dor no momento</span></button>
+      </div>
+      <button class="btn" data-next="5" disabled>Continuar</button>
+    </section>
+
+    <!-- 5 · ESCADAS -->
+    <section class="slide" data-slide="5">
+      <button class="back-link" data-back="4">← Voltar</button>
+      <div class="kicker">Pergunta 5 de 8</div>
+      <h2 class="title">Como você se sente ao subir escadas ou se abaixar?</h2>
+      <p class="subtitle">Isso mede seu equilíbrio e força de pernas hoje.</p>
+      <div class="options" data-key="escadas" data-multi="0">
+        <button class="option" data-value="facil"><span class="radio"></span><span class="label"><span class="emoji">😀</span> Faço com facilidade, sem pensar</span></button>
+        <button class="option" data-value="ok"><span class="radio"></span><span class="label"><span class="emoji">🙂</span> Consigo, mas sinto um pouco de esforço</span></button>
+        <button class="option" data-value="cuidado"><span class="radio"></span><span class="label"><span class="emoji">😕</span> Preciso ir com cuidado, às vezes me segura</span></button>
+        <button class="option" data-value="dificil"><span class="radio"></span><span class="label"><span class="emoji">😟</span> É difícil ou até dolorido</span></button>
+      </div>
+      <button class="btn" data-next="6" disabled>Continuar</button>
+    </section>
+
+    <!-- 6 · TEMPO -->
+    <section class="slide" data-slide="6">
+      <button class="back-link" data-back="5">← Voltar</button>
+      <div class="kicker">Pergunta 6 de 8</div>
+      <h2 class="title">Quanto tempo por dia você consegue dedicar?</h2>
+      <p class="subtitle">O desafio se encaixa na sua rotina, não o contrário.</p>
+      <div class="options" data-key="tempo" data-multi="0">
+        <button class="option" data-value="10min"><span class="radio"></span><span class="label"><span class="emoji">⏱️</span> Até 10 minutos por dia</span></button>
+        <button class="option" data-value="20min"><span class="radio"></span><span class="label"><span class="emoji">⏰</span> De 15 a 20 minutos por dia</span></button>
+        <button class="option" data-value="30min"><span class="radio"></span><span class="label"><span class="emoji">🕒</span> 30 minutos ou mais por dia</span></button>
+        <button class="option" data-value="variavel"><span class="radio"></span><span class="label"><span class="emoji">📅</span> Depende do dia</span></button>
+      </div>
+      <button class="btn" data-next="7" disabled>Continuar</button>
+    </section>
+
+    <!-- 7 · NOME + WHATS -->
+    <section class="slide" data-slide="7">
+      <button class="back-link" data-back="6">← Voltar</button>
+      <div class="kicker">Pergunta 7 de 8</div>
+      <h2 class="title">Como podemos te chamar?</h2>
+      <p class="subtitle">Vamos personalizar o seu resultado.</p>
+      <div class="input-wrap">
+        <label for="fNome">Seu primeiro nome</label>
+        <input id="fNome" type="text" placeholder="Ex.: Maria" autocomplete="given-name">
+      </div>
+      <div class="input-wrap">
+        <label for="fWhats">WhatsApp <span style="opacity:.7">(opcional, pra receber o plano)</span></label>
+        <input id="fWhats" type="tel" placeholder="(00) 00000-0000" autocomplete="tel">
+      </div>
+      <button class="btn" data-next="8" id="btnNome" disabled>Continuar</button>
+    </section>
+
+    <!-- 8 · EMAIL -->
+    <section class="slide" data-slide="8">
+      <button class="back-link" data-back="7">← Voltar</button>
+      <div class="kicker">Pergunta 8 de 8 · última!</div>
+      <h2 class="title">Pra onde enviamos o seu resultado?</h2>
+      <p class="subtitle">Você vai receber o diagnóstico completo + o plano de 7 dias no seu e-mail.</p>
+      <div class="input-wrap">
+        <label for="fEmail">Seu melhor e-mail</label>
+        <input id="fEmail" type="email" placeholder="voce@email.com" autocomplete="email">
+      </div>
+      <p style="font-size:.78rem;color:var(--muted);margin:-6px 0 18px 2px">
+        🔒 Seus dados estão seguros. Sem spam, sem compartilhamento. Você pode sair quando quiser.
+      </p>
+      <button class="btn" id="btnVerResultado" disabled>Ver meu resultado 🎉</button>
+    </section>
+
+    <!-- 9 · LOADING -->
+    <section class="slide" data-slide="9">
+      <div class="loader">
+        <div class="ring"></div>
+        <p class="step-txt" id="loadStep">Analisando suas respostas…</p>
+        <p id="loadSub">Só um instante.</p>
+      </div>
+    </section>
+
+    <!-- 10 · RESULTADO -->
+    <section class="slide" data-slide="10">
+      <div class="kicker">🎉 Diagnóstico pronto</div>
+      <h2 class="title" id="resultTitle">Seu nível: Intermediário</h2>
+      <p class="subtitle" id="resultGreeting">Parabéns pelo passo que você acabou de dar, <strong id="rNome">Maria</strong>!</p>
+
+      <div class="result-score">
+        <div class="big" id="rScore">72</div>
+        <div class="txt">
+          <b>de 100 pontos</b>
+          <span id="rLevel">Nível intermediário</span>
+        </div>
+      </div>
+
+      <div class="personalized">
+        <h3><span class="dot"></span> Seus principais focos</h3>
+        <ul id="rFocos"></ul>
+      </div>
+
+      <div class="plan">
+        <h3>Plano recomendado pra você</h3>
+        <p id="rPlan">Desafio Movimento Leve de 7 dias — aulas de 15–25 min/dia, focadas em equilíbrio e fortalecimento progressivo, sem equipamentos e sem impacto.</p>
+      </div>
+
+      <div class="offer">
+        <div class="timer-bar">
+          <span class="dot"></span>
+          <span>Turma fecha em <strong id="countdown">23:59:59</strong></span>
+        </div>
+        <div class="price-row">
+          <span class="price-old">R$ 197</span>
+          <span class="price-new">R$ 47</span>
+        </div>
+        <p class="price-note">Oferta exclusiva do quiz · Pagamento único · 12 meses de acesso</p>
+        <button class="btn" id="btnCheckout">Garantir minha vaga por R$ 47</button>
+        <div class="guarantee-mini">
+          <span class="shield">🛡️</span>
+          <span><b>7 dias de garantia incondicional.</b> Se não for pra você, devolvemos 100%.</span>
+        </div>
+        <div class="secure-note">🔒 Pagamento seguro · Acesso imediato</div>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="foot">
+    Este quiz não substitui avaliação médica. Consulte um profissional de saúde antes de iniciar qualquer programa de exercício.<br>
+    © <span id="ano">2026</span> Movimento Leve 50+ · Todos os direitos reservados.
+  </p>
+
+</main>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  // Year
+  var anoEl = $('#ano'); if(anoEl) anoEl.textContent = new Date().getFullYear();
+
+  // State
+  var state = { idade:null, atividade:null, objetivo:[], dor:null, escadas:null, tempo:null, nome:'', whats:'', email:'' };
+  var TOTAL = 10; // 0..9 progress-mapped slides (0 hero + 8 questions + 1 result feels like 10)
+  var current = 0;
+
+  function showSlide(n){
+    $$('.slide').forEach(function(s){ s.classList.toggle('active', +s.dataset.slide === n); });
+    current = n;
+    window.scrollTo({top:0, behavior:'smooth'});
+    updateProgress(n);
+  }
+
+  function updateProgress(n){
+    var pct = 0;
+    if(n === 0) pct = 0;
+    else if(n >= 1 && n <= 8) pct = Math.round((n/8) * 100);
+    else pct = 100;
+    $('#progressFill').style.width = pct + '%';
+    $('#stepCount').textContent = pct + '%';
+    var label = 'Quiz de avaliação';
+    if(n === 9) label = 'Preparando resultado…';
+    else if(n === 10) label = 'Diagnóstico pronto 🎉';
+    else if(n >= 1 && n <= 8) label = 'Pergunta ' + n + ' de 8';
+    $('#progressLabel').textContent = label;
+  }
+
+  // Option clicks
+  $$('.options').forEach(function(group){
+    var key = group.dataset.key;
+    var multi = +group.dataset.multi;
+    group.addEventListener('click', function(e){
+      var btn = e.target.closest('.option');
+      if(!btn) return;
+      var slideEl = group.closest('.slide');
+      var nextBtn = slideEl.querySelector('.btn[data-next]');
+      if(multi > 0){
+        // multi-select up to N, "nenhuma" style exclusivity not needed here
+        var selected = group.querySelectorAll('.option.selected');
+        var already = btn.classList.contains('selected');
+        if(already){
+          btn.classList.remove('selected');
+        } else {
+          if(selected.length >= multi){
+            // replace oldest
+            selected[0].classList.remove('selected');
+          }
+          btn.classList.add('selected');
+        }
+        var nowSel = group.querySelectorAll('.option.selected').length;
+        nextBtn.disabled = nowSel === 0;
+        state[key] = Array.from(group.querySelectorAll('.option.selected')).map(function(o){return o.dataset.value;});
+      } else {
+        group.querySelectorAll('.option').forEach(function(o){ o.classList.remove('selected'); });
+        btn.classList.add('selected');
+        state[key] = btn.dataset.value;
+        nextBtn.disabled = false;
+        // auto-advance after tiny delay for single-select feel
+        setTimeout(function(){
+          if(nextBtn.dataset.next) showSlide(+nextBtn.dataset.next);
+        }, 220);
+      }
+    });
+  });
+
+  // Name slide
+  var fNome = $('#fNome');
+  fNome.addEventListener('input', function(){
+    state.nome = fNome.value.trim();
+    $('#btnNome').disabled = state.nome.length < 2;
+  });
+  $('#fWhats').addEventListener('input', function(e){ state.whats = e.target.value; });
+
+  // Email slide
+  var fEmail = $('#fEmail');
+  fEmail.addEventListener('input', function(){
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim());
+    state.email = fEmail.value.trim();
+    $('#btnVerResultado').disabled = !ok;
+  });
+
+  // Next/Back
+  $$('[data-next]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var n = +b.dataset.next;
+      showSlide(n);
+      if(n === 9) runLoader();
+    });
+  });
+  $$('[data-back]').forEach(function(b){
+    b.addEventListener('click', function(){ showSlide(+b.dataset.back); });
+  });
+
+  // Loader → result
+  function runLoader(){
+    var steps = [
+      ['Analisando suas respostas…','Cruzando com dados de 12.000 alunas.'],
+      ['Calculando seu nível de mobilidade…','Equilíbrio, força e flexibilidade.'],
+      ['Montando seu plano de 7 dias…','Escolhendo as aulas ideais pra você.'],
+      ['Quase pronto!','Preparando seu diagnóstico personalizado.']
+    ];
+    var i = 0;
+    $('#loadStep').textContent = steps[0][0];
+    $('#loadSub').textContent = steps[0][1];
+    var iv = setInterval(function(){
+      i++;
+      if(i >= steps.length){
+        clearInterval(iv);
+        renderResult();
+        showSlide(10);
+        return;
+      }
+      $('#loadStep').textContent = steps[i][0];
+      $('#loadSub').textContent = steps[i][1];
+    }, 900);
+  }
+
+  // Score calc (demo heuristic)
+  function calcScore(){
+    var s = 50;
+    if(state.atividade === 'ativa') s += 18;
+    else if(state.atividade === 'moderada') s += 10;
+    else if(state.atividade === 'leve') s += 4;
+    else s -= 4;
+    if(state.escadas === 'facil') s += 14;
+    else if(state.escadas === 'ok') s += 6;
+    else if(state.escadas === 'cuidado') s -= 6;
+    else s -= 14;
+    if(state.dor === 'nenhuma') s += 8;
+    else s -= 4;
+    var idad = parseInt(state.idade, 10);
+    if(idad >= 70) s -= 6; else if(idad < 55) s += 4;
+    return Math.max(28, Math.min(94, s));
+  }
+
+  function levelFor(score){
+    if(score < 45) return {name:'Iniciante', color:'var(--detail)'};
+    if(score < 65) return {name:'Iniciante avançado', color:'var(--accent-dk)'};
+    if(score < 82) return {name:'Intermediário', color:'var(--accent)'};
+    return {name:'Avançado', color:'var(--accent-dk)'};
+  }
+
+  function focosFor(){
+    var map = {
+      equilibrio:'Equilíbrio e estabilidade',
+      flexibilidade:'Flexibilidade e mobilidade',
+      forca:'Fortalecimento muscular',
+      postura:'Postura e alinhamento',
+      dor:'Alívio de dores articulares',
+      energia:'Energia e disposição',
+      respiracao:'Respiração e relaxamento'
+    };
+    var arr = (state.objetivo && state.objetivo.length) ? state.objetivo : ['equilibrio','forca'];
+    return arr.map(function(k){ return map[k] || k; });
+  }
+
+  function renderResult(){
+    var score = calcScore();
+    var lvl = levelFor(score);
+    $('#rScore').textContent = score;
+    $('#rLevel').textContent = lvl.name;
+    $('#rLevel').style.color = lvl.color;
+    var nome = state.nome || 'amiga';
+    $('#rNome').textContent = nome;
+    $('#resultGreeting').innerHTML = 'Parabéns pelo passo que você acabou de dar, <strong></strong>!';
+    $('#resultGreeting').querySelector('strong').textContent = nome;
+    var focos = focosFor();
+    var ul = $('#rFocos'); ul.innerHTML = '';
+    focos.forEach(function(f){
+      var li = document.createElement('li');
+      li.textContent = f;
+      ul.appendChild(li);
+    });
+    var planTxt = 'Desafio Movimento Leve de 7 dias — aulas de ' +
+      (state.tempo === '10min' ? '10 min/dia' :
+       state.tempo === '20min' ? '15–20 min/dia' :
+       state.tempo === '30min' ? '25–30 min/dia' :
+       '15–25 min/dia') +
+      ', com foco em ' + focos.slice(0,2).join(' e ').toLowerCase() + ', sem equipamentos e sem impacto.';
+    $('#rPlan').textContent = planTxt;
+    $('#resultTitle').textContent = 'Seu nível: ' + lvl.name;
+  }
+
+  // Countdown
+  var cd = $('#countdown');
+  if(cd){
+    var end = new Date(); end.setHours(23,59,59,999);
+    function tick(){
+      var now = new Date(); var diff = Math.max(0, end - now);
+      var h = String(Math.floor(diff/3600000)).padStart(2,'0');
+      var m = String(Math.floor(diff/60000)%60).padStart(2,'0');
+      var s = String(Math.floor(diff/1000)%60).padStart(2,'0');
+      cd.textContent = h+':'+m+':'+s;
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
+  // Checkout placeholder
+  var bc = $('#btnCheckout');
+  if(bc) bc.addEventListener('click', function(){
+    window.location.href = 'https://pay.exemplo.com/movimento-leve?nome=' + encodeURIComponent(state.nome || '') + '&email=' + encodeURIComponent(state.email || '');
+  });
+
+  // Init
+  updateProgress(0);
+})();
+</script>
+</body>
+</html>
